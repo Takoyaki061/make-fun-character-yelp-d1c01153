@@ -12,12 +12,20 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Gate mirror: one English line, 1-199 chars, not only whitespace."""
+    line = line.strip()
+    assert "\n" not in line and "\r" not in line
+    assert 1 <= len(line) <= 199, len(line)
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 199, len(LINE)
+    line = validate(LINE)
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(line + "\n")
 
 
 if __name__ == "__main__":
